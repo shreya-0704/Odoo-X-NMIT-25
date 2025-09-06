@@ -1,0 +1,20 @@
+<% layout("/layouts/boilerplate") %>
+<h1>Your Cart</h1>
+
+<a href="/listings">⬅ Back to Listings</a>
+
+<% if (cart.length === 0) { %>
+  <p>Your cart is empty.</p>
+<% } else { %>
+  <% cart.forEach(listing => { %>
+    <div style="display: flex; border: 1px solid #ccc; margin: 10px 0; padding: 10px;">
+      <img src="<%= listing.image.url %>" alt="<%= listing.title %>" style="width: 200px; height: auto; object-fit: cover;">
+      <div style="margin-left: 20px;">
+        <h3><%= listing.title %></h3>
+        <p><%= listing.description %></p>
+        <p><strong>$<%= listing.price %></strong></p>
+      </div>
+    </div>
+  <% }) %>
+<% } %>
+
